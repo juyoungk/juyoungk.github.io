@@ -240,6 +240,20 @@
   .pl-row .pred{color:#1f5f8b} .pl-row .meas{color:#a33b20}
   .g-item.wide .g-img.panels img,.g-img.panels img{width:100%;height:auto;max-height:none;object-fit:contain;background:#fff;display:block}
   .g-img.panels .pl-row + img + .pl-row{margin-top:6px}
+  .g-img.panels.tight{background:#161b25;padding-top:0}
+  .g-img.panels.tight .pl-row.t2{padding-left:0;padding-right:0}
+  .g-img.panels.tight img{padding:0!important;background:#161b25!important}
+  .tiles{display:grid;gap:12px;padding:14px;background:#0d1016}
+  .tile{background:#161b25;border:1px solid var(--line2);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .tile-h{height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 10px;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+  .tile-h small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:3px}
+  .tile img{width:100%;height:auto;display:block;margin-top:auto}
+  @media(max-width:760px){.tiles{grid-template-columns:1fr!important}}
+  .tiles.four{gap:10px}
+  .tiles.four .tile-h{height:78px;font-size:13.5px}
+  .tiles.four .tile-h small{font-size:12px}
+  .tile-imgs{display:grid;gap:6px;margin-top:auto;background:#161b25}
+  .tile-imgs img{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
@@ -306,7 +320,8 @@
     <h3 class="sub-h">Optical disciplines</h3>
     <div class="topics">
       <div class="tp">
-        <span class="k">Apple</span>\1Led a GPU-accelerated optical simulation pipeline for spatially varying optical blur, achieving &gt;100× speedup over an industry-standard tool and enabling broad lens design-space exploration. Defined image-quality specifications (MTF, uniformity, contrast) through tradeoff analysis and user studies to guide optical stack architecture and SoC feature requirements.\2
+        <span class="k">Apple</span><h3>Image quality &amp; optical modeling</h3>
+        <p>Led a GPU-accelerated optical simulation pipeline for spatially varying optical blur, achieving &gt;100× speedup over an industry-standard tool and enabling broad lens design-space exploration. Defined image-quality specifications (MTF, uniformity, contrast) through tradeoff analysis and user studies to guide optical stack architecture and SoC feature requirements.</p>
       </div>
       <div class="tp">
         <span class="k">Stanford</span><h3>Imaging systems</h3>
@@ -398,12 +413,12 @@
       </figure>
 
       <figure class="g-item wide">
-        <div class="g-img light panels">
-          <div class="pl-row" style="padding:0 16px"><span style="flex:554">Nanobeam on SOI photonic crystal waveguide (SEM)</span><span style="flex:353">FDTD — resonator mode</span><span style="flex:28"></span><span style="flex:716">Nanolaser coupled to a Si waveguide (SEM · silica-on-silicon)</span><span style="flex:721">Out-coupled through grating couplers (IR camera)</span></div>
-          <img src="../images/si_row.jpg" alt="Left: InGaAsP nanobeam printed across an SOI photonic crystal waveguide and its FDTD cavity mode. Right: nanobeam laser printed on a silicon waveguide and IR image of its guided emission">
+        <div class="tiles" style="grid-template-columns:913fr 1443fr">
+          <div class="tile"><div class="tile-h">InGaAsP printed on SOI photonic crystal waveguide<small>SEM · FDTD resonator mode</small></div><div class="tile-imgs" style="grid-template-columns:554fr 353fr"><img src="../images/si_t1.jpg" alt="InGaAsP nanobeam printed on an SOI photonic crystal waveguide (SEM)"><img src="../images/si_t2.jpg" alt="FDTD resonator mode of the printed structure"></div></div>
+          <div class="tile"><div class="tile-h">Si waveguide coupling on silica-on-silicon<small>SEM · out-coupled through grating couplers (IR camera)</small></div><div class="tile-imgs" style="grid-template-columns:716fr 721fr"><img src="../images/si_u1b.jpg" alt="Nanolaser coupled to a silicon waveguide on silica-on-silicon (SEM)"><img src="../images/si_u2b.jpg" alt="IR image of laser light out-coupled through grating couplers at both ends"></div></div>
         </div>
         <figcaption>
-          <h3>III–V nanolaser on a silicon waveguide</h3>
+          <h3>III–V nanolaser on silicon waveguides</h3>
           <p>Two routes to III–V light sources on silicon, both by transfer printing. Left: a single InGaAsP nanobeam printed across a Si photonic-crystal waveguide on an SOI wafer forms a hybrid cavity — FDTD shows the confined mode at λ ≈ 1250 nm. Right: a nanobeam laser printed onto a silicon waveguide on SiO₂; the IR image shows its emission guided along the waveguide and out at both ends — direct optical I/O on a silicon circuit.</p>
           <span class="g-cite">iNOW 2012, Berkeley · <a class="pdfdl" href="../publications/2012-Kim-iNOW-Si-InGaAsP-hybrid-nanocavity.pdf" target="_blank" rel="noopener">PDF</a> · Silicon photonics integration, KAIST</span>
         </figcaption>
@@ -585,7 +600,8 @@
     <p class="contact-lede">Open to roles in optical systems engineering, imaging optics, and image quality — and to conversations on any of them.</p>
     <div class="contact-links">
       <a href="mailto:juyoungk33@gmail.com">juyoungk33@gmail.com</a>
-      <a href="http://www.linkedin.com/in/juyoung-kim" target="_blank" rel="noopener">LinkedIn</a>\n      \1
+      <a href="http://www.linkedin.com/in/juyoung-kim" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://goo.gl/biYZTG" target="_blank" rel="noopener">Google Scholar</a>
     </div>
     <p class="foot">© <span id="yr"></span> Juyoung Kim · Campbell, California</p>
   </div>
@@ -595,7 +611,10 @@ document.getElementById("yr").textContent=new Date().getFullYear();
 document.querySelectorAll(".ytlite").forEach(function(el){
   function play(){
     var id=el.dataset.id, s=el.dataset.start||0;
+    // YouTube needs a referrer (Error 153 without it, e.g. a local file:// preview) → open on YouTube instead
+    if(location.protocol==="file:"){window.open("https://www.youtube.com/watch?v="+id+"&t="+s+"s","_blank","noopener");return;}
     var f=document.createElement("iframe");
+    f.referrerPolicy="strict-origin-when-cross-origin";
     f.src="https://www.youtube.com/embed/"+id+"?start="+s+"&autoplay=1&rel=0";
     f.title="Optical BCI talk";f.frameBorder="0";f.allowFullscreen=true;
     f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";

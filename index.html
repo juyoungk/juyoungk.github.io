@@ -105,6 +105,7 @@
   .ytlite:hover .yt-play{background:var(--hot);border-color:var(--hot)}
   .ytlite .yt-play:after{content:"";position:absolute;left:52%;top:50%;transform:translate(-50%,-50%);
     border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #fff}
+  .tile .video{border:0;border-radius:0;margin-top:auto}
   .media-cap{margin:10px 0 0!important;font-size:12.5px!important;color:var(--dim)!important}
   .media-cap a{color:var(--accent);border-bottom:1px solid rgba(90,209,255,.3)}
   @media(max-width:680px){
@@ -126,7 +127,9 @@
   .g-item.wide .g-img img{max-height:520px;object-fit:contain;background:#05070a}
   .g-img.fit img{aspect-ratio:16/10;object-fit:contain;background:#05070a}
   figcaption{padding:22px 24px 24px}
-  figcaption h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 8px}
+  .g-title{padding:20px 24px 16px}
+  .g-title h3{margin:0!important}
+  .g-title h3,figcaption h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 8px}
   figcaption p{margin:0 0 12px;color:var(--mut);font-size:15.5px;line-height:1.55}
   .g-cite{font-size:12.5px;color:var(--accent);letter-spacing:.3px}
   @media(max-width:760px){.gallery{grid-template-columns:1fr}.g-item.wide{grid-column:span 1}}
@@ -247,6 +250,23 @@
   @media(max-width:760px){.pl-row.t2 span{font-size:11.5px}.pl-row.t2 span small{font-size:10px}}
   .g-item.wide .g-img.panels img,.g-img.panels img{width:100%;height:auto;max-height:none;object-fit:contain;background:#fff;display:block}
   .g-img.panels .pl-row + img + .pl-row{margin-top:6px}
+  .g-img.panels.tight{background:#161b25;padding-top:0}
+  .g-img.panels.tight .pl-row.t2{padding-left:0;padding-right:0}
+  .g-img.panels.tight img{padding:0!important;background:#161b25!important}
+  .tiles{display:grid;gap:12px;padding:14px;background:#0d1016}
+  .tile{background:#161b25;border:1px solid var(--line2);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .tile-h{height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 10px;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:15px;font-weight:700;color:var(--ink);line-height:1.2}
+  .tile-h small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:3px}
+  .tile img{width:100%;height:auto;display:block;margin-top:auto}
+  @media(max-width:760px){.tiles{grid-template-columns:1fr!important}}
+  .tiles.four{gap:10px}
+  .tiles.four .tile-h{height:78px;font-size:13.5px}
+  .tiles.four .tile-h small{font-size:12px}
+  .tile-imgs{display:grid;gap:6px;margin-top:auto;background:#161b25}
+  .tile-imgs img{width:100%;height:auto;display:block}
+  .tile > a{display:block;margin-top:auto}
+  .tile > a img{transition:opacity .2s}
+  .tile > a:hover img{opacity:.85}
 </style>
 </head>
 <body>
@@ -304,7 +324,7 @@
         <p>Trained as a physicist, I go to the most fundamental level to find a solution, verify it, and push it further:</p>
         <ul class="ap-list">
           <li><b>Photonics</b> — designed, built, and measured resonators, lasers, and fiber-coupled devices (KAIST).</li>
-          <li><b>Imaging</b> — designed and built a high-speed laser-scanning two-photon microscope from scratch to record live neural activity (Stanford).</li>
+          <li><b>Imaging</b> — built a custom high-speed laser-scanning two-photon microscope from scratch to record live neural activity (Stanford).</li>
           <li><b>Sensing</b> — developed a multi-channel time-of-flight fiber optical system for non-invasive neurophysiology sensing (Facebook).</li>
           <li><b>AR/VR Displays</b> — modeled optical blur end-to-end on GPU, &gt;100× faster than an industry-standard tool (Apple).</li>
         </ul>
@@ -353,29 +373,30 @@
 <section id="work" class="section alt">
   <div class="wrap">
     <div class="sec-head"><span class="num">02</span><h2>Selected Work</h2></div>
-    <p class="sec-intro">A visual sampling of the research — photonic devices predicted, simulated, fabricated, and measured — drawn from peer-reviewed papers and conference work.</p>
+    <p class="sec-intro">A visual sampling of the research, drawn from peer-reviewed papers, conference work, and the systems I built.</p>
 
     <div class="gallery">
       <figure class="g-item wide">
-        <div class="g-img light panels">
-          <div class="pl-row t2" style="--px:24px"><span style="flex:347">Simulation<small>3D FDTD</small></span><span style="flex:27"></span><span style="flex:300">Fabrication<small>Processing &amp; fiber tapering</small></span><span style="flex:560">Fiber-Optic Measurement<small>Spectrum and imaging</small></span><span style="flex:14"></span></div>
-          <img src="images/oe2009_sim_fab_meas.jpg" alt="Left: 3D FDTD of a curved microfiber coupled to a photonic-crystal resonator and its three resonant modes. Middle: SEM of the fabricated InGaAsP quantum-well photonic crystal and of a tapered microfiber. Right: fiber-optic measurement bench and a measured spectrum with three resonant peaks" style="padding:16px 24px 16px;box-sizing:border-box">
+        <div class="tiles" style="grid-template-columns:630fr 482fr 1013fr">
+          <div class="tile"><div class="tile-h">Simulation<small>3D FDTD</small></div><img src="images/sfm_sim.jpg" alt="3D FDTD of a curved microfiber coupled to a photonic-crystal resonator and its three resonant modes"></div>
+          <div class="tile"><div class="tile-h">Fabrication<small>Processing &amp; fiber tapering</small></div><img src="images/sfm_fab.jpg" alt="SEM of the fabricated InGaAsP quantum-well photonic crystal and of a tapered microfiber"></div>
+          <div class="tile"><div class="tile-h">Fiber-Optic Measurement<small>Spectrum and imaging</small></div><img src="images/sfm_meas.jpg" alt="Fiber-optic measurement bench and a measured spectrum with three resonant peaks"></div>
         </div>
         <figcaption>
           <h3>Predicted, built, measured</h3>
-          <p>3D FDTD predicted three well-separated resonant modes. I fabricated the devices, built the fiber-optic bench, and confirmed the three resonant peaks in the measured spectrum, with the first mode lasing in the telecom C-band.</p>
+          <p>3D FDTD predicted three well-separated resonant modes in the fiber-coupled photonic crystal. I fabricated the devices, built the fiber-optic bench, and confirmed the three resonant peaks in the measured spectrum, with the first mode lasing in the telecom C-band.</p>
           <span class="g-cite">Optics Express 17, 13009 (2009) · first &amp; corresponding author · <a class="pdfdl" href="publications/2009-Kim-OE-2D-relocatable-microfiber-PC-resonator.pdf" target="_blank" rel="noopener">PDF</a></span>
         </figcaption>
       </figure>
 
       <figure class="g-item wide">
-        <div class="g-img light panels">
-          <div class="pl-row t2" style="--px:16px"><span style="flex:554">SOI photonic crystal waveguide with InGaAsP nanobeam<small>SEM</small></span><span style="flex:353">Resonator Mode<small>FDTD</small></span><span style="flex:28"></span><span style="flex:716">Nanolaser coupled to a Si waveguide<small>SEM · silica-on-silicon</small></span><span style="flex:721">Out-coupled through grating couplers<small>IR camera</small></span></div>
-          <img src="images/si_row.jpg" alt="Left: InGaAsP nanobeam printed across an SOI photonic crystal waveguide and its FDTD cavity mode. Right: nanobeam laser printed on a silicon waveguide and IR image of its guided emission">
+        <div class="tiles" style="grid-template-columns:913fr 1443fr">
+          <div class="tile"><div class="tile-h">InGaAsP printed on SOI photonic crystal waveguide<small>SEM · FDTD resonator mode</small></div><div class="tile-imgs" style="grid-template-columns:554fr 353fr"><img src="images/si_t1.jpg" alt="InGaAsP nanobeam printed on an SOI photonic crystal waveguide (SEM)"><img src="images/si_t2.jpg" alt="FDTD resonator mode of the printed structure"></div></div>
+          <div class="tile"><div class="tile-h">Si waveguide coupling on silica-on-silicon<small>SEM · out-coupled through grating couplers (IR camera)</small></div><div class="tile-imgs" style="grid-template-columns:716fr 721fr"><img src="images/si_u1b.jpg" alt="Nanolaser coupled to a silicon waveguide on silica-on-silicon (SEM)"><img src="images/si_u2b.jpg" alt="IR image of laser light out-coupled through grating couplers at both ends"></div></div>
         </div>
         <figcaption>
-          <h3>III–V nanolaser on a silicon waveguide</h3>
-          <p>Two routes to III–V light sources on silicon, both by transfer printing. Left: a single InGaAsP nanobeam printed across a Si photonic-crystal waveguide on an SOI wafer forms a hybrid cavity — FDTD shows the confined mode at λ ≈ 1250 nm. Right: a nanobeam laser printed onto a silicon waveguide on SiO₂; the IR image shows its emission guided along the waveguide and out at both ends — direct optical I/O on a silicon circuit.</p>
+          <h3>III–V nanolaser on silicon waveguides</h3>
+          <p>Two routes to III–V light sources on silicon, both by transfer printing. Left: a single InGaAsP nanobeam printed across a Si photonic-crystal waveguide on an SOI wafer forms a hybrid cavity — FDTD shows the confined mode. Right: a nanobeam laser printed onto a silicon waveguide on SiO₂; the IR image shows its emission guided along the waveguide and out at both ends — direct optical I/O on a silicon circuit.</p>
           <span class="g-cite">iNOW 2012, Berkeley · <a class="pdfdl" href="publications/2012-Kim-iNOW-Si-InGaAsP-hybrid-nanocavity.pdf" target="_blank" rel="noopener">PDF</a> · Silicon photonics integration, KAIST</span>
         </figcaption>
       </figure>
@@ -407,21 +428,45 @@
         </figcaption>
       </figure>
 
-      <figure class="g-item">
-        <div class="g-img fit"><img src="images/sfn_poster.jpg" alt="SFN 2018 poster: custom two-photon microscope for retinal imaging"></div>
+      <figure class="g-item wide">
+        <div class="tiles bd" style="grid-template-columns:802fr 1007fr">
+          <div class="tile"><div class="tile-h">Custom two-photon microscope<small>fs laser · resonant scanner · photon-counting</small></div><a href="images/bd_setup_full.jpg" target="_blank" rel="noopener"><img src="images/bd_setup.jpg" alt="Schematic of the custom two-photon microscope: femtosecond lasers, resonant scanner, two PMT channels, and visual stimulus path"></a></div>
+          <div class="tile"><div class="tile-h">Two-channel imaging, live retina<small>GFP (Bhlhb5) · RCaMP (CaMK2)</small></div><a href="images/bd_2ch.jpg" target="_blank" rel="noopener"><img src="images/bd_2ch.jpg" alt="Two-channel two-photon image of live retina: GFP-labeled Bhlhb5 cells and RCaMP-labeled CaMK2 cells"></a></div>
+          <!-- poster tile (hidden for now): <div class="tile"><div class="tile-h">SFN 2018 poster<small>Click to open the full poster (PDF)</small></div><a href="publications/2018-Kim-SFN-amacrine-cells-poster.pdf" target="_blank" rel="noopener"><img src="images/bd_poster.jpg" alt="SFN 2018 poster: functional diversity of wide-field amacrine cells"></a></div> -->
+        </div>
         <figcaption>
           <h3>Beyond devices: a full optical system</h3>
-          <p>At Stanford I designed and built a high-speed two-photon microscope — ultrafast laser, scanner, EOM, fiber coupling — to record neural activity in live retina.</p>
+          <p>At Stanford I designed and built a high-speed low-noise two-photon microscope — ultrafast mode-locked laser, scanner, EOM, photon counting — to record neural activity in live retina.</p>
           <span class="g-cite">Society for Neuroscience, San Diego, 2018 · <a class="pdfdl" href="publications/2018-Kim-SFN-amacrine-cells-poster.pdf" target="_blank" rel="noopener">PDF</a></span>
         </figcaption>
       </figure>
 
-      <figure class="g-item">
-        <div class="g-img fit"><img src="images/stanford_online_analysis.jpg" alt="Automated analysis pipeline on a two-photon microscope: region segmentation, signal filtering, alignment to hardware triggers, and a per-region repeatability score used to choose the imaging area"></div>
+      <figure class="g-item wide">
+        <div class="tiles" style="grid-template-columns:1.56fr 1fr">
+          <div class="tile" style="grid-row:span 2"><div class="tile-h">Cell detection<small>Image segmentation</small></div><img src="images/cl_seg.jpg" alt="Cells detected by image segmentation, each region outlined and numbered"></div>
+          <div class="tile"><div class="tile-h">Filtered Ca²⁺ trace<small>dF/F of one region · trigger marks</small></div><img src="images/cl_trace.jpg" alt="Filtered two-photon calcium trace (dF/F) of one region with trigger marks"></div>
+          <div class="tile"><div class="tile-h">Closed-loop reliability score<small>Trial-to-trial correlation per cell</small></div><img src="images/cl_rel.jpg" alt="Responses of four regions across repeated trials with their reliability scores r"></div>
+        </div>
         <figcaption>
-          <h3>Closed-loop measurement: online signal reliability</h3>
-          <p>For the same microscope I built an analysis pipeline that runs during the experiment. Regions are segmented, each optical trace is filtered and aligned to hardware triggers, and signal reliability — the trial-to-trial repeatability of the response, by Pearson correlation — is scored per region. That score decides where to image next.</p>
+          <h3>Automated closed-loop measurement</h3>
+          <p>An on-the-fly image and signal-processing pipeline closes the loop during the experiment. Laser-evoked fluorescence images are segmented into cells, each optical trace is filtered and aligned to synced triggers, and its reliability — trial-to-trial repeatability, by Pearson correlation — is scored per cell. That score then steers the experiment in real time, coordinating the visual stimulus and the stage.</p>
           <span class="g-cite">Stanford · code: <a class="pdfdl" href="https://github.com/juyoungk/imvol" target="_blank" rel="noopener">imvol</a> · <a class="pdfdl" href="https://github.com/juyoungk/lib-matlab" target="_blank" rel="noopener">lib-matlab</a></span>
+        </figcaption>
+      </figure>
+
+      <figure class="g-item wide">
+        <div class="g-title"><h3>Non-invasive optical brain activity sensing</h3></div>
+        <div class="tiles" style="grid-template-columns:minmax(0,820px);justify-content:center">
+          <div class="tile"><div class="tile-h">Time-of-flight optical sensing system<small>Facebook Reality Labs · BCI talk (video)</small></div>
+            <div class="video ytlite" data-id="-lmAJUIo1Mg" data-start="1251" role="button" tabindex="0" aria-label="Play video">
+              <img class="yt-thumb" src="images/bci_talk_poster.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-lmAJUIo1Mg/hqdefault.jpg';" alt="Facebook Reality Labs optical brain–computer interface talk">
+              <span class="yt-play" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <p>At Facebook Reality Labs I developed a multi-channel diffuse time-of-flight optical sensing system (TD-fNIRS): fiber arrays, pulsed lasers, photon-counting detectors, and time-taggers. The talk shows the system rack (left) and the team (I'm on the right).</p>
+          <span class="g-cite">Facebook Reality Labs · <a class="pdfdl" href="https://youtu.be/-lmAJUIo1Mg?t=1251" target="_blank" rel="noopener">Watch on YouTube ↗</a></span>
         </figcaption>
       </figure>
     </div>
@@ -446,13 +491,6 @@
           <h3>Optical Scientist <span class="org">Facebook Reality Labs</span></h3>
           <p class="role">Optical Brain–Computer Interface</p>
           <p>Developed a multi-channel diffuse time-of-flight optical sensing system (TD-fNIRS) for deep-tissue brain-activity recording, integrating fiber arrays, pulsed lasers, photon-counting detectors, and time-taggers. Led system validation across signal-to-noise ratio, dynamic range, timing jitter, and impulse response.</p>
-          <div class="tl-media">
-            <div class="video ytlite" data-id="-lmAJUIo1Mg" data-start="1251" role="button" tabindex="0" aria-label="Play video">
-              <img class="yt-thumb" src="images/bci_talk_poster.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-lmAJUIo1Mg/hqdefault.jpg';" alt="Facebook Reality Labs optical brain–computer interface talk">
-              <span class="yt-play" aria-hidden="true"></span>
-            </div>
-            <p class="media-cap">Facebook Reality Labs BCI talk — the time-of-flight optical sensing system rack (left) and the team (I'm on the right). The video starts at this segment. <a href="https://youtu.be/-lmAJUIo1Mg?t=1251" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
-          </div>
         </div>
       </li>
       <li>
@@ -603,7 +641,10 @@ document.getElementById("yr").textContent=new Date().getFullYear();
 document.querySelectorAll(".ytlite").forEach(function(el){
   function play(){
     var id=el.dataset.id, s=el.dataset.start||0;
+    // YouTube needs a referrer (Error 153 without it, e.g. a local file:// preview) → open on YouTube instead
+    if(location.protocol==="file:"){window.open("https://www.youtube.com/watch?v="+id+"&t="+s+"s","_blank","noopener");return;}
     var f=document.createElement("iframe");
+    f.referrerPolicy="strict-origin-when-cross-origin";
     f.src="https://www.youtube.com/embed/"+id+"?start="+s+"&autoplay=1&rel=0";
     f.title="Optical BCI talk";f.frameBorder="0";f.allowFullscreen=true;
     f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
