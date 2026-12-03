@@ -262,6 +262,7 @@
   .tiles.four{gap:10px}
   .tiles.four .tile-h{height:78px;font-size:13.5px}
   .tiles.four .tile-h small{font-size:12px}
+  .tiles.narrow{padding-left:max(14px,calc((100% - 800px) / 2));padding-right:max(14px,calc((100% - 800px) / 2))}
   .tile-imgs{display:grid;gap:6px;margin-top:auto;background:#161b25}
   .tile-imgs img{width:100%;height:auto;display:block}
   .tile > a{display:block;margin-top:auto}
@@ -429,7 +430,7 @@
       </figure>
 
       <figure class="g-item wide">
-        <div class="tiles bd" style="grid-template-columns:802fr 1007fr">
+        <div class="tiles bd narrow" style="grid-template-columns:802fr 1007fr">
           <div class="tile"><div class="tile-h">Custom two-photon microscope<small>fs laser · resonant scanner · photon-counting</small></div><a href="images/bd_setup_full.jpg" target="_blank" rel="noopener"><img src="images/bd_setup.jpg" alt="Schematic of the custom two-photon microscope: femtosecond lasers, resonant scanner, two PMT channels, and visual stimulus path"></a></div>
           <div class="tile"><div class="tile-h">Two-channel imaging, live retina<small>GFP (Bhlhb5) · RCaMP (CaMK2)</small></div><a href="images/bd_2ch.jpg" target="_blank" rel="noopener"><img src="images/bd_2ch.jpg" alt="Two-channel two-photon image of live retina: GFP-labeled Bhlhb5 cells and RCaMP-labeled CaMK2 cells"></a></div>
           <!-- poster tile (hidden for now): <div class="tile"><div class="tile-h">SFN 2018 poster<small>Click to open the full poster (PDF)</small></div><a href="publications/2018-Kim-SFN-amacrine-cells-poster.pdf" target="_blank" rel="noopener"><img src="images/bd_poster.jpg" alt="SFN 2018 poster: functional diversity of wide-field amacrine cells"></a></div> -->
@@ -442,10 +443,10 @@
       </figure>
 
       <figure class="g-item wide">
-        <div class="tiles" style="grid-template-columns:1.56fr 1fr">
+        <div class="tiles narrow" style="grid-template-columns:1.56fr 1fr">
           <div class="tile" style="grid-row:span 2"><div class="tile-h">Cell detection<small>Image segmentation</small></div><img src="images/cl_seg.jpg" alt="Cells detected by image segmentation, each region outlined and numbered"></div>
           <div class="tile"><div class="tile-h">Filtered Ca²⁺ trace<small>dF/F of one region · trigger marks</small></div><img src="images/cl_trace.jpg" alt="Filtered two-photon calcium trace (dF/F) of one region with trigger marks"></div>
-          <div class="tile"><div class="tile-h">Closed-loop reliability score<small>Trial-to-trial correlation per cell</small></div><img src="images/cl_rel.jpg" alt="Responses of four regions across repeated trials with their reliability scores r"></div>
+          <div class="tile"><div class="tile-h">Reliability score<small>Trial-to-trial correlation per cell</small></div><img src="images/cl_rel.jpg" alt="Responses of four regions across repeated trials with their reliability scores r"></div>
         </div>
         <figcaption>
           <h3>Automated closed-loop measurement</h3>
@@ -455,8 +456,8 @@
       </figure>
 
       <figure class="g-item wide">
-        <div class="g-title"><h3>Non-invasive optical brain activity sensing</h3></div>
-        <div class="tiles" style="grid-template-columns:minmax(0,820px);justify-content:center">
+        <div class="g-title"><h3>Non-invasive brain activity sensing</h3></div>
+        <div class="tiles" style="grid-template-columns:minmax(0,680px);justify-content:center">
           <div class="tile"><div class="tile-h">Time-of-flight optical sensing system<small>Facebook Reality Labs · BCI talk (video)</small></div>
             <div class="video ytlite" data-id="-lmAJUIo1Mg" data-start="1251" role="button" tabindex="0" aria-label="Play video">
               <img class="yt-thumb" src="images/bci_talk_poster.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-lmAJUIo1Mg/hqdefault.jpg';" alt="Facebook Reality Labs optical brain–computer interface talk">
