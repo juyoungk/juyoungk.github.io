@@ -124,6 +124,7 @@
   .g-img.light{background:#fff}
   .g-img.light img{object-fit:contain;max-height:420px}
   .g-item.wide .g-img img{max-height:520px;object-fit:contain;background:#05070a}
+  .g-img.fit img{aspect-ratio:16/10;object-fit:contain;background:#05070a}
   figcaption{padding:22px 24px 24px}
   figcaption h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 8px}
   figcaption p{margin:0 0 12px;color:var(--mut);font-size:15.5px;line-height:1.55}
@@ -237,6 +238,13 @@
   .pl-row{display:flex}
   .pl-row span{text-align:center;font-family:var(--sans);font-size:13.5px;font-weight:600;color:#2b2f36;letter-spacing:.2px;line-height:1.3;padding:0 6px}
   .pl-row .pred{color:#1f5f8b} .pl-row .meas{color:#a33b20}
+  /* panel titles: dark header band above the white figure area */
+  .g-img.panels:has(> .pl-row.t2){padding-top:0}
+  .pl-row.t2{align-items:flex-start;background:var(--panel2);border-bottom:1px solid var(--line);padding:14px var(--px,24px) 13px}
+  .pl-row.t2 span{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:0;line-height:1.25}
+  .pl-row.t2 span small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:3px}
+  .g-img.panels .pl-row.t2 + img{padding-top:16px;box-sizing:border-box}
+  @media(max-width:760px){.pl-row.t2 span{font-size:11.5px}.pl-row.t2 span small{font-size:10px}}
   .g-item.wide .g-img.panels img,.g-img.panels img{width:100%;height:auto;max-height:none;object-fit:contain;background:#fff;display:block}
   .g-img.panels .pl-row + img + .pl-row{margin-top:6px}
 </style>
@@ -289,7 +297,7 @@
     <div class="sec-head"><span class="num">01</span><h2>What I bring</h2></div>
     
 
-    <h3 class="sub-h">Approach</h3>
+    <h3 class="sub-h">Overview</h3>
     <div class="approach one">
       <div class="ap">
         <h3>Physics first, across fields</h3>
@@ -350,35 +358,23 @@
     <div class="gallery">
       <figure class="g-item wide">
         <div class="g-img light panels">
-          <div class="pl-row" style="padding:0 24px"><span class="pred" style="flex:930">FDTD prediction — resonator modes</span><span class="meas" style="flex:621">Measurement — lasing spectrum</span></div>
-          <img src="images/oe2009_predict_measure.jpg" alt="FDTD-predicted resonator modes next to the measured lasing spectrum">
+          <div class="pl-row t2" style="--px:24px"><span style="flex:347">Simulation<small>3D FDTD</small></span><span style="flex:27"></span><span style="flex:300">Fabrication<small>Processing &amp; fiber tapering</small></span><span style="flex:560">Fiber-Optic Measurement<small>Spectrum and imaging</small></span><span style="flex:14"></span></div>
+          <img src="images/oe2009_sim_fab_meas.jpg" alt="Left: 3D FDTD of a curved microfiber coupled to a photonic-crystal resonator and its three resonant modes. Middle: SEM of the fabricated InGaAsP quantum-well photonic crystal and of a tapered microfiber. Right: fiber-optic measurement bench and a measured spectrum with three resonant peaks" style="padding:16px 24px 16px;box-sizing:border-box">
         </div>
         <figcaption>
-          <h3>Predicted, then validated</h3>
-          <p>A curved microfiber coupled to a photonic-crystal slab forms an optical resonator. FDTD predicted three confined modes (left); the lasing spectrum showed three peaks (right) with spacings of 11.7 / 7.7 nm against the predicted 11.3 / 6.5 nm — with the light extracted straight into the same tapered fiber.</p>
+          <h3>Predicted, built, measured</h3>
+          <p>3D FDTD predicted three well-separated resonant modes. I fabricated the devices, built the fiber-optic bench, and confirmed the three resonant peaks in the measured spectrum, with the first mode lasing in the telecom C-band.</p>
           <span class="g-cite">Optics Express 17, 13009 (2009) · first &amp; corresponding author · <a class="pdfdl" href="publications/2009-Kim-OE-2D-relocatable-microfiber-PC-resonator.pdf" target="_blank" rel="noopener">PDF</a></span>
         </figcaption>
       </figure>
 
       <figure class="g-item wide">
         <div class="g-img light panels">
-          <div class="pl-row" style="padding:0 24px"><span style="flex:1139">Fabricated photonic crystal slab · tapered curved microfiber (SEM)</span><span style="flex:471">Lasing spots (IR camera)</span></div>
-          <img src="images/oe2009_handson.jpg" alt="SEM of fabricated photonic crystal slab and tapered curved microfiber, and IR images of relocated lasing spots">
-        </div>
-        <figcaption>
-          <h3>From fabrication to measurement</h3>
-          <p>I fabricated the InGaAsP photonic-crystal slab, tapered a single-mode fiber to ~1 µm and bent it into a curved probe, then positioned it with piezo stages. Moving the fiber moves the laser: the IR camera shows the lasing spot relocated across the chip.</p>
-          <span class="g-cite">Optics Express 17, 13009 (2009)</span>
-        </figcaption>
-      </figure>
-
-      <figure class="g-item wide">
-        <div class="g-img light panels">
-          <div class="pl-row" style="padding:0 16px"><span style="flex:554">Nanobeam on SOI photonic crystal waveguide (SEM)</span><span style="flex:353">FDTD — cavity mode</span><span style="flex:28"></span><span style="flex:716">Nanobeam laser on a Si waveguide (SEM)</span><span style="flex:721">Emission guided out at both ends (IR)</span></div>
+          <div class="pl-row t2" style="--px:16px"><span style="flex:554">SOI photonic crystal waveguide with InGaAsP nanobeam<small>SEM</small></span><span style="flex:353">Resonator Mode<small>FDTD</small></span><span style="flex:28"></span><span style="flex:716">Nanolaser coupled to a Si waveguide<small>SEM · silica-on-silicon</small></span><span style="flex:721">Out-coupled through grating couplers<small>IR camera</small></span></div>
           <img src="images/si_row.jpg" alt="Left: InGaAsP nanobeam printed across an SOI photonic crystal waveguide and its FDTD cavity mode. Right: nanobeam laser printed on a silicon waveguide and IR image of its guided emission">
         </div>
         <figcaption>
-          <h3>III–V nanobeam on a silicon waveguide</h3>
+          <h3>III–V nanolaser on a silicon waveguide</h3>
           <p>Two routes to III–V light sources on silicon, both by transfer printing. Left: a single InGaAsP nanobeam printed across a Si photonic-crystal waveguide on an SOI wafer forms a hybrid cavity — FDTD shows the confined mode at λ ≈ 1250 nm. Right: a nanobeam laser printed onto a silicon waveguide on SiO₂; the IR image shows its emission guided along the waveguide and out at both ends — direct optical I/O on a silicon circuit.</p>
           <span class="g-cite">iNOW 2012, Berkeley · <a class="pdfdl" href="publications/2012-Kim-iNOW-Si-InGaAsP-hybrid-nanocavity.pdf" target="_blank" rel="noopener">PDF</a> · Silicon photonics integration, KAIST</span>
         </figcaption>
@@ -411,12 +407,21 @@
         </figcaption>
       </figure>
 
-      <figure class="g-item wide">
-        <div class="g-img"><img src="images/sfn_poster.jpg" alt="SFN 2018 poster: custom two-photon microscope for retinal imaging"></div>
+      <figure class="g-item">
+        <div class="g-img fit"><img src="images/sfn_poster.jpg" alt="SFN 2018 poster: custom two-photon microscope for retinal imaging"></div>
         <figcaption>
           <h3>Beyond devices: a full optical system</h3>
           <p>At Stanford I designed and built a high-speed two-photon microscope — ultrafast laser, scanner, EOM, fiber coupling — to record neural activity in live retina.</p>
           <span class="g-cite">Society for Neuroscience, San Diego, 2018 · <a class="pdfdl" href="publications/2018-Kim-SFN-amacrine-cells-poster.pdf" target="_blank" rel="noopener">PDF</a></span>
+        </figcaption>
+      </figure>
+
+      <figure class="g-item">
+        <div class="g-img fit"><img src="images/stanford_online_analysis.jpg" alt="Automated analysis pipeline on a two-photon microscope: region segmentation, signal filtering, alignment to hardware triggers, and a per-region repeatability score used to choose the imaging area"></div>
+        <figcaption>
+          <h3>Closed-loop measurement: online signal reliability</h3>
+          <p>For the same microscope I built an analysis pipeline that runs during the experiment. Regions are segmented, each optical trace is filtered and aligned to hardware triggers, and signal reliability — the trial-to-trial repeatability of the response, by Pearson correlation — is scored per region. That score decides where to image next.</p>
+          <span class="g-cite">Stanford · code: <a class="pdfdl" href="https://github.com/juyoungk/imvol" target="_blank" rel="noopener">imvol</a> · <a class="pdfdl" href="https://github.com/juyoungk/lib-matlab" target="_blank" rel="noopener">lib-matlab</a></span>
         </figcaption>
       </figure>
     </div>
@@ -432,15 +437,15 @@
         <div class="tl-body">
           <h3>AR/VR Module Engineer <span class="org">Apple — Vision Display Group</span></h3>
           <p class="role">Optical Module</p>
-          <p>Define key front-of-screen specifications and KPIs (uniformity, contrast, MTF), informing optical architecture and SoC feature requirements through tradeoff analysis and user studies. Led development of an end-to-end, GPU-accelerated Python simulation pipeline for spatially varying optical blur, achieving &gt;100× speedup over an industry-standard tool and enabling broad design-space exploration. Drove cross-functional architecture down-selection through stakeholder demos that translate optical simulation into perceptual metrics. Inventor on two pending patents.</p>
+          <p>Led development of a GPU-accelerated optical simulation pipeline for spatially varying optical blur, achieving &gt;100× speedup over an industry-standard tool and enabling broad lens design-space exploration. Defined image-quality specifications (MTF, uniformity, contrast) through tradeoff analysis and user studies to guide optical stack architecture and SoC feature requirements; inventor on two pending patents. Drove cross-functional alignment through stakeholder demos on display platforms, translating optical simulations into representative visual experiences and perceptual metrics.</p>
         </div>
       </li>
       <li>
         <div class="tl-when">2019 — 2020</div>
         <div class="tl-body">
-          <h3>Optical Scientist <span class="org">Meta — Facebook Reality Labs</span></h3>
+          <h3>Optical Scientist <span class="org">Facebook Reality Labs</span></h3>
           <p class="role">Optical Brain–Computer Interface</p>
-          <p>Developed a multi-channel diffuse time-of-flight optical sensing system (TD-fNIRS) — fiber arrays, pulsed lasers, photon-counting detectors, and time-taggers — for deep-tissue brain-activity recording. Led system performance validation across SNR, dynamic range, timing jitter, and impulse response.</p>
+          <p>Developed a multi-channel diffuse time-of-flight optical sensing system (TD-fNIRS) for deep-tissue brain-activity recording, integrating fiber arrays, pulsed lasers, photon-counting detectors, and time-taggers. Led system validation across signal-to-noise ratio, dynamic range, timing jitter, and impulse response.</p>
           <div class="tl-media">
             <div class="video ytlite" data-id="-lmAJUIo1Mg" data-start="1251" role="button" tabindex="0" aria-label="Play video">
               <img class="yt-thumb" src="images/bci_talk_poster.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-lmAJUIo1Mg/hqdefault.jpg';" alt="Facebook Reality Labs optical brain–computer interface talk">
@@ -455,7 +460,7 @@
         <div class="tl-body">
           <h3>Research Scientist &amp; Postdoctoral Researcher <span class="org">Stanford University — Neuroscience</span></h3>
           <p class="role">Computational Vision · Multi-Photon Retinal Imaging (Baccus Lab)</p>
-          <p>Designed and built a custom high-speed multi-photon imaging system — ultrafast lasers, laser scanner, electro-optic modulator, precision fiber coupling — for large-scale neural recording in live retina. Developed automated image-processing pipelines and interpretable CNN models to characterize nonlinear retinal information processing.</p>
+          <p>Designed and built a custom high-speed multi-photon imaging system integrating ultrafast lasers, laser scanner, electro-optic modulator (EOM), and precision fiber coupling for large-scale neural activity recording in live retina. Developed CNN models to characterize nonlinear retinal processing from optically recorded neural activity.</p>
         </div>
       </li>
       <li>
@@ -463,7 +468,7 @@
         <div class="tl-body">
           <h3>Postdoctoral Researcher <span class="org">KAIST — Mechanical Engineering</span></h3>
           <p class="role">Silicon Photonics Integration (Bumki Min Lab)</p>
-          <p>Developed heterogeneous integration of III–V nanolasers onto silicon photonic integrated circuits (PICs) via dry transfer printing, demonstrating direct coupling into silicon waveguides for optical I/O and continuous-wave lasing on silica-on-silicon platforms. Evaluated optical coupling efficiency, resonator performance, and design tradeoffs using FDTD simulation to guide III–V/Si photonic integration.</p>
+          <p>Developed heterogeneous integration of III–V nanolasers on silicon PICs via dry transfer printing, demonstrating direct coupling into silicon waveguides and continuous-wave lasing. Used 3D FDTD simulation to evaluate laser-to-waveguide coupling and resonator quality-factor tradeoffs.</p>
         </div>
       </li>
       <li>
@@ -479,7 +484,7 @@
         <div class="tl-body">
           <h3>PhD Researcher <span class="org">KAIST — Physics</span></h3>
           <p class="role">Photonic Crystal Resonators &amp; Fiber Coupling (Yong-Hee Lee Lab)</p>
-          <p>Demonstrated microfiber-based optical I/O for InP photonic-crystal resonators at telecom wavelengths, developed 3D FDTD models of evanescent coupling, and fabricated III–V and silicon nanophotonic devices using e-beam lithography, CAIBE, RIE, and wet etching.</p>
+          <p>Designed, fabricated, and demonstrated microfiber-coupled InP photonic-crystal resonators and lasers at telecom wavelengths, enabling efficient optical in- and out-coupling and wavelength tuning. Developed 3D FDTD electromagnetic models of evanescent coupling between nanolasers, optical fibers, and integrated waveguides, establishing k-space design principles for efficient nanocavity optical I/O. Fabricated III–V and silicon nanophotonic devices (e-beam lithography, CAIBE, RIE, wet etching) and characterized them with fiber-optic and free-space setups, including near-IR imaging.</p>
         </div>
       </li>
     </ol>
@@ -541,7 +546,14 @@
       <li>M.-K. Seo, J.-H. Kang, M.-K. Kim, B.-H. Ahn, <b>Ju-Young Kim</b>, K.-Y. Jeong, H.-G. Park, Y.-H. Lee. "Wavelength-scale photonic-crystal laser formed by electron-beam-induced nano-block deposition." <em>Optics Express</em> 17, 6790 (2009). <a class="pdfdl" href="publications/2009-Seo-OE-wavelength-scale-PC-laser.pdf" target="_blank" rel="noopener">PDF</a></li>
       <li>M.-K. Seo, H.-G. Park, J.-K. Yang, <b>Ju-Young Kim</b>, S.-H. Kim, Y.-H. Lee. "Controlled sub-nanometer tuning of a photonic crystal resonator by carbonaceous nano-dots." <em>Optics Express</em> 16, 9829 (2008). <a class="pdfdl" href="publications/2008-Seo-OE-controlled-subnm-tuning.pdf" target="_blank" rel="noopener">PDF</a></li>
       <li>S.-K. Kim, H. K. Cho, K. K. Park, &#8230; <b>Ju-Young Kim</b>, Y.-H. Lee. "Angle-tuned, evanescently-decoupled reflector for high-efficiency red light-emitting diode." <em>Optics Express</em> 16, 6026 (2008). <a class="pdfdl" href="publications/2008-Kim-OE-angle-tuned-reflector-red-LED.pdf" target="_blank" rel="noopener">PDF</a></li>
-      <li><b>Ju-Young Kim</b>, Y.-H. Lee, et al. Silicon / InP photonic-crystal nano-resonator work &#8212; IPRM 2007 and iNOW 2012 proceedings. <a class="pdfdl" href="publications/2007-Kim-IPRM-proceedings.pdf" target="_blank" rel="noopener">IPRM 2007</a> <a class="pdfdl" href="publications/2012-Kim-iNOW-Si-InGaAsP-hybrid-nanocavity.pdf" target="_blank" rel="noopener">iNOW 2012</a></li>
+    </ol>
+    <h3 class="pub-group">Conference presentations (selected)</h3>
+    <ol class="pubs full">
+      <li><b>J. Kim</b>, M. Inoue, C. Ramakrishnan, K. Deisseroth, S. A. Baccus. "Functional diversity of wide-field amacrine cells with a common molecular marker." <em>Society for Neuroscience</em>, San Diego (2018). <a class="pdfdl" href="https://www.abstractsonline.com/pp8/index.html#!/4649/presentation/24588" target="_blank" rel="noopener">abstract</a> <a class="pdfdl" href="publications/2018-Kim-SFN-amacrine-cells-poster.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li><b>Ju-Young Kim</b>, S. Lee, J.-H. Son, Y.-H. Lee, B. Min. "Silicon-InGaAsP hybrid photonic crystal nanocavity." <em>iNOW 2012</em>, Berkeley (2012). <a class="pdfdl" href="publications/2012-Kim-iNOW-Si-InGaAsP-hybrid-nanocavity-poster.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li><b>Ju-Young Kim</b>, S. H. Lee, B. Min. "High-Q photonic crystal nano-cantilever cavity." <em>ICAMD 2011</em>, Jeju (2011).</li>
+      <li><b>Ju-Young Kim</b>, M.-K. Kim, M.-K. Seo, I.-K. Hwang, Y.-H. Lee. "Two-dimensionally relocatable microfiber-coupled photonic crystal resonator." <em>PECS 8</em>, Sydney (2009).</li>
+      <li><b>Ju-Young Kim</b>, M.-K. Kim, Y.-H. Lee. "Two-dimensionally relocatable microfiber-coupled photonic-crystal resonator." <em>iNOW 2008</em>, Tokyo (2008).</li>
     </ol>
   </div>
 </section>
@@ -580,6 +592,7 @@
     <p class="contact-lede">Open to roles in photonic device design, optical system modeling, and silicon photonics — and to conversations on any of them.</p>
     <div class="contact-links">
       <a href="mailto:juyoungk33@gmail.com">juyoungk33@gmail.com</a>
+      <a href="http://www.linkedin.com/in/juyoung-kim" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://goo.gl/biYZTG" target="_blank" rel="noopener">Google Scholar</a>
     </div>
     <p class="foot">© <span id="yr"></span> Juyoung Kim · Campbell, California</p>

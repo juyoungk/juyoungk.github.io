@@ -1,0 +1,4 @@
+# Do not publish the résumé/CV
+cv.pdf
+publish.sh
+.DS_Store
